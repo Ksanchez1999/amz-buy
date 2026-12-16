@@ -1,7 +1,6 @@
-/* =================================
-              IMPORTS
-================================= */
-/* TABLE */
+
+
+/* FACTORY - TABLE */
 import { createBasicTable } from './factory/table/index.js';
 import { addColumnsManagement } from './factory/table/plugins/columns-management.js';
 import { addFilterToTheTable } from './factory/table/plugins/filter.js';
@@ -9,54 +8,32 @@ import { addOfflineFilterToTheTable } from './factory/table/plugins/filter-offli
 import { addEventToCopyTbodyCell } from './factory/table/plugins/events.js';
 import { showCaption } from './factory/table/plugins/caption.js';
 
+
+
+
 /* DATABASE */
-import { tableImportsData, TableMousesData } from './db.js';
+import { tableImportsData } from './database/imports-history.js';
+import { TableMousesData } from './database/mouses-features.js';
+import { tableSalesCalculatorData } from './database/selling-prices.js';
 
 
 
 
+// ===== CREATE FUNCTIONALITY =====
+export function createFunctionality(buttonText){
+  const buttonTextIndex = {
+    "TABLA DE IMPORTACIONES": createImportsTable,
+    "TABLA DE MOUSES": createMousesTable,
+    "CALCULADORA DE VENTAS": createSalesCalculator,
+  }
 
-/* =================================
-              DOM
-================================= */
-const $main = document.getElementById("main");
-
-// ----- CONTAINER CHOISE TABLE -----
-const $containerChoiseTable = document.createElement("div");
-$containerChoiseTable.className = "container-choise-table";
-
-// BTN IMPORTS
-const $buttonChoiseImportsTable = document.createElement("button");
-$buttonChoiseImportsTable.className = "btn btn-choise-imports-table";
-$buttonChoiseImportsTable.textContent = "TABLA DE IMPORTACIONES";
-$containerChoiseTable.append($buttonChoiseImportsTable);
-
-$buttonChoiseImportsTable.addEventListener('click', ()=> {
-  $main.innerHTML = "";
-  createImportsTable();
-});
-
-
-// BTN MOUSES
-const $buttonChoiseMousesTable = document.createElement("button");
-$buttonChoiseMousesTable.textContent = "TABLA DE MOUSES";
-$buttonChoiseMousesTable.className = "btn btn-choise-mouses-table";
-$containerChoiseTable.append($buttonChoiseMousesTable);
-
-$buttonChoiseMousesTable.addEventListener('click', ()=> {
-  $main.innerHTML = "";
-  createMousesTable();
-});
-
-$main.append($containerChoiseTable);
+  buttonTextIndex[buttonText]();
+}
 
 
 
 
-
-/* =================================
-          IMPORTS TABLE
-================================= */
+// ===== CREATE IMPORTS TABLE =====
 function createImportsTable(){
   const theadImportsNames = [
     "F. Compra AMZ",
@@ -94,16 +71,13 @@ function createImportsTable(){
 
   const $table = createBasicTable("amz-buy-table", theadImportsNames, tableImportsData, tableImportsData);
   document.getElementById("main").append($table);
+  $table.classList.add("container-black-table");
   addOfflineFilterToTheTable($table, tableImportsKeys, tableImportsData, serverDataTreatment);
 }
 
 
 
-
-
-/* =================================
-          MOUSES TABLE
-================================= */
+// ===== CREATE MOUSES TABLE =====
 function createMousesTable(){
   const theadMousesNames = [
     "id",
@@ -181,5 +155,50 @@ function createMousesTable(){
 
   const $table = createBasicTable("amz-mouses-table", theadMousesNames, TableMousesData, TableMousesData);
   document.getElementById("main").append($table);
+  $table.classList.add("container-black-table");
   addOfflineFilterToTheTable($table, tableMousesKeys, TableMousesData, serverDataTreatment);
 }
+
+
+
+
+// ===== CREATE SALES CALCULATOR =====
+function createSalesCalculator(){
+  const $container = document.createElement("div");
+  $container.className = "container-sales-calculator";
+
+  const headNames = [
+    "ID",
+    "Nombre",
+    "Precio de compra USDT",
+    "Precio de venta USDT",
+    "Precio de venta BCV",
+  ]
+
+  const headKeys = [
+    "id",
+    "name",
+    "buyPriceUsdt",
+    "salePriceUsdt",
+    "salePriceBcv",
+  ];
+
+  function serverDataTreatment(databaseData){ return databaseData }
+
+  const $table = createBasicTable("sales-calculator-table", headNames, tableSalesCalculatorData, tableSalesCalculatorData);
+  document.getElementById("main").append($table);
+  $table.classList.add("container-black-table");
+  addOfflineFilterToTheTable($table, headKeys, tableSalesCalculatorData, serverDataTreatment);
+
+}
+
+
+
+
+
+
+
+
+
+
+

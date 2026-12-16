@@ -4,33 +4,27 @@
 }
 
 body{
-  font-size: 16px;
+  font-size: 1vw;
+  background-image: url("bg-img.webp");
+  background-size: cover;   
+  background-position: center center;   
+  background-repeat: no-repeat; 
 }
 
+
 #main{
-  background-color: #111622;
+  background-color: rgba(0, 0, 0, 0.7);
   position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1;
 
   width: 100vw;
   height: 100vh;
-  padding: 1em 1em;
+  padding: 1em;
 }
 
-
-
-.svg-background {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-}
 
 
 .table-container tbody .col-3 > div {
@@ -44,6 +38,37 @@ body{
 }
 
 
+.table-container {
+  background-color: rgba(255, 223, 162, 0.22);  
+  padding: 1em 0.7em;
+  border-radius: 1em;
+  border: none;
+}
+
+
+
+
+.container-black-table {
+  --container-border: 0.11em solid #232329;
+  --head-bg-color: #ffe990;
+  --head-color: #292524;
+  --body-bg-color: #fef3c7;
+  --body-bg-color-even-rows: #fffcef;
+  --body-color: #292524;
+  --body-hover-bg-color: #ffeda2;
+}
+
+
+.table-container thead tr:last-child input {
+  background: #fef3c7;
+  color: #292524;
+}
+
+.table-container thead tr:last-child input:focus {
+  border-color: #3e3c36;
+}
+
+
 
 
 .container-choise-table{
@@ -54,8 +79,17 @@ body{
 
 
 .btn {
-  font-size: 1.8em;
-  padding: 0.55em 1.5em;
+  letter-spacing: 0.05em;
+  background: #fef3c7;
+  font-size: 2em;
+  padding: 0.45em 0.65em;
+  color: #292524;
+  border: none;
+}
+
+
+.btn:hover {
+  background: #fef3c7;
 }
 
 
