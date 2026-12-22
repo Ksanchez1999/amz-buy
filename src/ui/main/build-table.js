@@ -1,36 +1,43 @@
-
-
+/* =================================
+              IMPORTS
+================================= */
 /* FACTORY - TABLE */
-import { createBasicTable } from './factory/table/index.js';
-import { addColumnsManagement } from './factory/table/plugins/columns-management.js';
-import { addFilterToTheTable } from './factory/table/plugins/filter.js';
-import { addOfflineFilterToTheTable } from './factory/table/plugins/filter-offline.js';
-import { addEventToCopyTbodyCell } from './factory/table/plugins/events.js';
-import { showCaption } from './factory/table/plugins/caption.js';
+import { createBasicTable } from '../../../factory/table/index.js';
+import { addColumnsManagement } from '../../../factory/table/plugins/columns-management.js';
+import { addFilterToTheTable } from '../../../factory/table/plugins/filter.js';
+import { addOfflineFilterToTheTable } from '../../../factory/table/plugins/filter-offline.js';
+import { addEventToCopyTbodyCell } from '../../../factory/table/plugins/events.js';
+import { showCaption } from '../../../factory/table/plugins/caption.js';
+
+/* DATA */
+import { tableImportsData } from '../imports-history/data.js';
+import { TableMousesData } from '../mouses-features/data.js';
+import { tableSalesCalculatorData } from '../selling-prices/data.js';
 
 
 
 
-/* DATABASE */
-import { tableImportsData } from './database/imports-history.js';
-import { TableMousesData } from './database/mouses-features.js';
-import { tableSalesCalculatorData } from './database/selling-prices.js';
 
-
-
-
-// ===== CREATE FUNCTIONALITY =====
-export function createFunctionality(buttonText){
-  const buttonTextIndex = {
-    "TABLA DE IMPORTACIONES": createImportsTable,
-    "TABLA DE MOUSES": createMousesTable,
-    "CALCULADORA DE VENTAS": createSalesCalculator,
-  }
-
-  buttonTextIndex[buttonText]();
+/* =================================
+            CONSTANTS
+================================= */
+const buttonTextIndex = {
+  "TABLA DE IMPORTACIONES": createImportsTable,
+  "TABLA DE MOUSES": createMousesTable,
+  "CALCULADORA DE VENTAS": createSalesCalculator,
 }
 
 
+
+
+
+/* =================================
+          SUPPORT FUNCTIONS
+================================= */
+// ===== BUILD ALL TABLES =====
+export function buildTables(buttonText){
+  buttonTextIndex[buttonText]();
+}
 
 
 // ===== CREATE IMPORTS TABLE =====
@@ -162,7 +169,7 @@ function createMousesTable(){
 
 
 
-// ===== CREATE SALES CALCULATOR =====
+// ===== CREATE SALES CALCULATOR TABLE =====
 function createSalesCalculator(){
   const $container = document.createElement("div");
   $container.className = "container-sales-calculator";

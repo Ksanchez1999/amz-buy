@@ -1,6 +1,6 @@
 
 /* =======================================
-        TABLE MOUSES DATA
+             CONSTRUCTOR
 ======================================= */
 class TableMousesDataItem {
   constructor(
@@ -79,7 +79,9 @@ class TableMousesDataItem {
 
 
 
-
+/* =======================================
+               INSTANCES
+======================================= */
 export const TableMousesData = [
   new TableMousesDataItem(
     "00001",

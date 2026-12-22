@@ -1,6 +1,6 @@
 
 /* =======================================
-        TABLE IMPORT DATA
+               CONSTRUCTOR
 ======================================= */
 class TableImportsDataItem {
   constructor(buyAmzDate, deliveryDateUsa, deliveryDateBqto, name, weight, dimensions, volumetricWeight, basePrice, taxAmz, deliveryAmz, deliveryOwc, link) {
@@ -29,6 +29,9 @@ class TableImportsDataItem {
 
 
 
+/* =======================================
+                INSTANCES
+======================================= */
 export const tableImportsData = [
   new TableImportsDataItem(
     "19/08/2026",

@@ -1,10 +1,17 @@
-/* ACTIONS */
-import { createFunctionality } from './actions.js';
+/* =================================
+              IMPORTS
+================================= */
+/* BUILD TABLE */
+import { buildTables } from './build-table.js';
+
+/* DOM */
+import { dom } from '../all-dom.js';
 
 
-const dom = {}
 
-
+/* =================================
+              RUN
+================================= */
 // ===== CREATE BASIC DOM =====
 export function createBasicDom(){
   // MAIN
@@ -21,7 +28,7 @@ export function createBasicDom(){
   document.addEventListener('click', (e)=> {
     if (e.target.classList.contains('btn-choise')) {
       document.querySelector('.container-choise-table').remove();
-      createFunctionality(e.target.textContent);
+      buildTables(e.target.textContent);
     }
   });
 
